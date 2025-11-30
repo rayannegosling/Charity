@@ -1,65 +1,50 @@
-# Charity - Confidential Charity Platform
+# Charity
 
-## Description
+> **Private Giving, Public Impact**
 
-Charity is a blockchain-based charity platform where donation amounts, recipient details, and fund distribution remain encrypted. Donors can contribute to causes without revealing their donation amounts, and charities can receive funds without exposing their financial needs.
+A blockchain-based charity platform where donation amounts remain encrypted using Zama FHEVM. Donate privately while maintaining transparency through aggregated impact reports.
 
-## Functionality
+**Live Demo:** [v0-website-generation-gold.vercel.app](https://v0-website-generation-gold.vercel.app/)
 
-- Encrypted donation creation (amount, recipient, purpose)
-- Private fund distribution to charities
-- Confidential tracking of donation impact
-- Encrypted charity profiles and needs
-- Private donation history
-- Public decryption for verification and transparency reports
+---
+
+## Features
+
+- **Encrypted Donations** — Donation amounts stay private using FHEVM encryption
+- **Private Impact Tracking** — Monitor your impact without revealing personal details
+- **Verified Charities** — All charities are verified and vetted
+- **Transparent Reports** — Access aggregated transparency reports while maintaining privacy
+
+## How It Works
+
+1. **Connect Wallet** — Connect your MetaMask wallet securely
+2. **Choose & Donate** — Select a charity and enter your donation (automatically encrypted)
+3. **Track Impact** — Monitor encrypted donations and see aggregated impact
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS
+- **Blockchain:** Zama FHEVM v0.9, Wagmi v3, Ethers.js v6.8.0
+- **Network:** Sepolia Testnet
+- **Relayer:** [relayer.testnet.zama.org](https://relayer.testnet.zama.org)
 
 ## Smart Contracts
 
-- `CharityCore.sol` - Main contract for managing donations and charities
-- `DonationManager.sol` - Contract for encrypted donation processing
-- `ImpactTracker.sol` - Contract for private impact measurement
+| Contract | Address | Explorer |
+|----------|---------|----------|
+| **CharityCore** | `0x01404B4a8AcAf8EFC989A0B2735B7db8C3fD790F` | [Etherscan](https://sepolia.etherscan.io/address/0x01404B4a8AcAf8EFC989A0B2735B7db8C3fD790F) |
+| **DonationManager** | `0x8e173f1853B19052b999Ba540B5aE9CCa7d6fF9C` | [Etherscan](https://sepolia.etherscan.io/address/0x8e173f1853B19052b999Ba540B5aE9CCa7d6fF9C) |
+| **ImpactTracker** | `0x65c5224A4a6F29B056E30c15bC80604bfE3C0151` | [Etherscan](https://sepolia.etherscan.io/address/0x65c5224A4a6F29B056E30c15bC80604bfE3C0151) |
 
-## UI/UX
+---
 
-### Donor Dashboard
-- Form to create donations with encrypted amount fields
-- List of active charities with encrypted needs
-- Personal donation history (encrypted amounts)
-- Impact reports (encrypted metrics)
+## Setup
 
-### Charity Dashboard
-- Encrypted charity profile and needs
-- List of received donations (amounts encrypted)
-- Impact tracking (encrypted metrics)
-- Fund withdrawal interface
+### Environment Variables
 
-### Public Transparency
-- Aggregated statistics (decrypted totals)
-- Verified impact reports
-- Charity verification badges
-
-## Technical Requirements
-
-- **Technology Stack:**
-  - Zama FHEVM v0.9
-  - Next.js 16 (App Router)
-  - React 19
-  - TypeScript
-  - Tailwind CSS
-  - Wagmi v3 (MetaMask only, using `injected()` connector)
-  - Ethers.js v6.8.0
-  - @zama-fhe/relayer-sdk v0.3.0
-
-- **Network:** Sepolia Testnet
-- **Relayer:** https://relayer.testnet.zama.org
-
-## Deployed Contract Addresses
-
-- **CHARITY_CORE**: `0x01404B4a8AcAf8EFC989A0B2735B7db8C3fD790F` ([Sepolia Etherscan](https://sepolia.etherscan.io/address/0x01404B4a8AcAf8EFC989A0B2735B7db8C3fD790F))
-- **DONATION_MANAGER**: `0x8e173f1853B19052b999Ba540B5aE9CCa7d6fF9C` ([Sepolia Etherscan](https://sepolia.etherscan.io/address/0x8e173f1853B19052b999Ba540B5aE9CCa7d6fF9C))
-- **IMPACT_TRACKER**: `0x65c5224A4a6F29B056E30c15bC80604bfE3C0151` ([Sepolia Etherscan](https://sepolia.etherscan.io/address/0x65c5224A4a6F29B056E30c15bC80604bfE3C0151))
-
-## Environment Variables
+Create a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_CHAIN_ID=11155111
@@ -70,25 +55,40 @@ NEXT_PUBLIC_DONATION_MANAGER_ADDRESS=0x8e173f1853B19052b999Ba540B5aE9CCa7d6fF9C
 NEXT_PUBLIC_IMPACT_TRACKER_ADDRESS=0x65c5224A4a6F29B056E30c15bC80604bfE3C0151
 ```
 
-## Deployment
+### Installation
 
-1. Deploy smart contracts to Sepolia
+```bash
+npm install
+npm run compile  # Compile smart contracts
+npm run dev      # Start development server
+```
+
+### Deployment
+
+1. Deploy smart contracts: `npm run deploy`
 2. Update `contracts.json` with deployed addresses
 3. Configure environment variables
 4. Deploy frontend to Vercel
 
-## API Functions
+---
 
-**CharityCore:**
-- `registerCharity(euint32 encryptedNeeds, string description)` - Register charity
-- `createDonation(uint256 charityId, euint32 encryptedAmount)` - Create donation
-- `distributeFunds(uint256 donationId)` - Distribute funds to charity
+## Contract Functions
 
-**DonationManager:**
-- `processDonation(uint256 donationId)` - Process encrypted donation
-- `trackImpact(uint256 charityId, euint32 encryptedMetrics)` - Track impact
+### CharityCore
+- `registerCharity(euint32 encryptedNeeds, string description)` — Register charity
+- `createDonation(uint256 charityId, euint32 encryptedAmount)` — Create donation
+- `distributeFunds(uint256 donationId)` — Distribute funds to charity
 
-**ImpactTracker:**
-- `recordImpact(uint256 charityId, euint32 encryptedValue)` - Record impact metrics
-- `getAggregatedImpact(uint256 charityId)` - Get aggregated impact (decrypted)
+### DonationManager
+- `processDonation(uint256 donationId)` — Process encrypted donation
+- `trackImpact(uint256 charityId, euint32 encryptedMetrics)` — Track impact
 
+### ImpactTracker
+- `recordImpact(uint256 charityId, euint32 encryptedValue)` — Record impact metrics
+- `getAggregatedImpact(uint256 charityId)` — Get aggregated impact (decrypted)
+
+---
+
+## License
+
+MIT
